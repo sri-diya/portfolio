@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sridevi K Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#e5e7eb;
+    overflow:hidden;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:15px 50px;
+    background:#020617;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:100;
+}
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:15px 50px;
+    background:#020617;
+    display:flex;
+    justify-content:space-between; /* keeps name left, links right */
+    align-items:center;
+    z-index:100;
+}
+
+/* Navbar Links */
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.nav-links li a{
+    color:#e5e7eb;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links li a:hover{
+    color:#38bdf8;
+    transform:translateY(-2px);
+}
+
+nav h2{
+    color:#38bdf8;
+}
+
+/* SECTIONS */
+section{
+    min-height:100vh;
+    padding:120px 10%;
+    display:none;
+    animation:slideFade 0.7s ease;
+}
+
+section.active{
+    display:block;
+}
+
+@keyframes slideFade{
+    from{opacity:0; transform:translateX(40px);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+/* HOME */
+#home{
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+#home img{
+    width:260px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(56,189,248,0.4);
+}
+
+.highlight{
+    color:#38bdf8;
+}
+
+/* CARD */
+.card{
+    background:#020617;
+    padding:25px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+/* HOME BUTTONS */
+.home-btn{
+    margin-right:12px;
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    color:#020617;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#0ea5e9;
+    transform:translateY(-2px);
+}
+
+/* PROJECTS */
+.project{
+    transition:0.3s;
+}
+
+.project h3{
+    color:#38bdf8;
+}
+
+.project .desc{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:0.5s ease;
+    margin-top:10px;
+    color:#cbd5f5;
+}
+
+.project:hover .desc{
+    max-height:200px;
+    opacity:1;
+}
+/* CERTIFICATIONS */
+.cert-card{
+    border-left:4px solid #38bdf8;
+    transition:0.3s;
+}
+
+.cert-card h3{
+    color:#38bdf8;
+    margin-bottom:8px;
+}
+
+.cert-card p{
+    color:#cbd5f5;
+    margin-bottom:6px;
+}
+
+.cert-card a{
+    color:#38bdf8;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.cert-card a:hover{
+    text-decoration:underline;
+    color:#0ea5e9;
+}
+
+.cert-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 20px rgba(56,189,248,0.2);
+}
+
+/* MOBILE */
+@media (hover: none){
+    .project .desc{
+        max-height:200px;
+        opacity:1;
+    }
+}
+/* BUTTON */
+.home-btn{
+    margin-right:12px;
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    color:#020617;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#0ea5e9;
+    transform:translateY(-2px);
+}
+/* CONTROLS */
+.controls{
+    position:fixed;
+    bottom:30px;
+    right:40px;
+    display:flex;
+    gap:15px;
+}
+
+.controls button{
+    padding:12px 24px;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    color:#020617;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Sridevi K</h2>
+    <ul class="nav-links">
+        <li><a href="#" onclick="goToSection(0)">Home</a></li>
+        <li><a href="#" onclick="goToSection(1)">About</a></li>
+        <li><a href="#" onclick="goToSection(2)">Skills</a></li>
+        <li><a href="#" onclick="goToSection(3)">Projects</a></li>
+        <li><a href="#" onclick="goToSection(4)">Education</a></li>
+        <li><a href="#" onclick="goToSection(5)">Contact</a></li>
+    </ul>
+</nav>
+
+
+
+<!-- HOME -->
+<section class="active">
+    <div id="home">
+        <img src="resume_pic.jpeg" alt="Sridevi K">
+
+        <div>
+            <h1>Hi, I'm <span class="highlight">SRIDEVI K</span></h1>
+            <h3>Java Full Stack Developer | B.Tech IT</h3>
+
+            <div class="card">
+                Passionate about building efficient, scalable and user-centric web applications.
+            </div>
+
+            <!-- BUTTONS OUTSIDE THE CARD -->
+            <div style="margin-top:20px;">
+                <button class="home-btn" onclick="goToSection(3)">💻 Projects</button>
+                <button class="home-btn" onclick="goToSection(5)">📬 Contact</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section>
+    <h1>👩‍💻 About Me</h1>
+    <div class="card">
+        I am <strong>Sridevi K</strong>, a passionate Java Full Stack Developer with a B.Tech in Information Technology. 
+        I enjoy building efficient, scalable, and user-friendly web applications using Java, Spring Boot, React.js, 
+        and MySQL. I love solving real-world problems with code and continuously improving my skills to create 
+        innovative solutions. I am a quick learner, always eager to explore new technologies, and I thrive in 
+        collaborative team environments where I can contribute and grow. When I'm not coding, I enjoy exploring 
+        personal projects, learning about emerging tech trends, and enhancing my problem-solving abilities.
+    </div>
+</section>
+
+
+
+<!-- SKILLS -->
+<section>
+    <h1>🛠 Technical Skills</h1>
+    <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; margin-top:20px;">
+        
+        <!-- FRONTEND -->
+        <div style="flex:1; min-width:220px; background:#020617; padding:20px; border-radius:15px; box-shadow:0 0 15px rgba(56,189,248,0.2);">
+            <h3 style="color:#38bdf8; margin-bottom:15px;">💻 Frontend</h3>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> HTML5</p>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> CSS3</p>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> JavaScript</p>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> React.js</p>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> Bootstrap</p>
+        </div>
+
+        <!-- BACKEND -->
+        <div style="flex:1; min-width:220px; background:#020617; padding:20px; border-radius:15px; box-shadow:0 0 15px rgba(56,189,248,0.2);">
+            <h3 style="color:#38bdf8; margin-bottom:15px;">🖥 Backend</h3>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> Java</p>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> Spring Boot</p>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> REST APIs</p>
+        </div>
+
+        <!-- DATABASE -->
+        <div style="flex:1; min-width:220px; background:#020617; padding:20px; border-radius:15px; box-shadow:0 0 15px rgba(56,189,248,0.2);">
+            <h3 style="color:#38bdf8; margin-bottom:15px;">🗄 Database</h3>
+            <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="25" style="vertical-align:middle; margin-right:8px;"> MySQL</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h1>💻 Projects</h1>
+
+    <div class="card project">
+        <h3>💱 Currency Converter (React.js)</h3>
+        <p class="desc">
+            Developed a responsive React application that converts multiple currencies
+            using real-time currency exchange APIs. Implemented dynamic API data fetching,
+            state management, and a user-friendly UI for instant and accurate conversions.
+            Optimized error handling and loading states to ensure a smooth user experience.
+        </p>
+    </div>
+
+    <div class="card project">
+        <h3>📘 Dictionary App (React.js)</h3>
+        <p class="desc">
+            Built an interactive dictionary application using React that fetches word
+            meanings, pronunciation, and usage examples through external APIs.
+            Implemented efficient search functionality and handled API responses gracefully.
+        </p>
+    </div>
+
+    <div class="card project">
+        <h3>⚖️ BMI Calculator (React.js)</h3>
+        <p class="desc">
+            Created a BMI Calculator using React to calculate Body Mass Index based on
+            user inputs. Implemented image-based input selection and displayed health
+            status categories with real-time results.
+            Applied input validation to improve accuracy and reliability.
+        </p>
+    </div>
+
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section>
+    <h1>🎓 Education </h1>
+
+    <!-- EDUCATION -->
+    <div class="card" style="margin-bottom:20px;">
+        <h3>🎓 B.Tech – Information Technology</h3>
+        <p>CIET, Coimbatore</p>
+        <p><strong>CGPA:</strong> 8.19 | 2021 – 2025</p>
+        <p><strong>HSC:</strong> 91.1% | 2020 – 2021</p>
+        <p><strong>SSLC:</strong> 86.6% | 2018 – 2019</p>
+    </div>
+
+    <!-- CERTIFICATIONS -->
+     <h1>📜 Certifications</h1>
+    <div class="card cert-card">
+        <h3>🎓 NPTEL – Software Testing</h3>
+        <p>Issued by NPTEL (IITs & IISc)</p>
+        <p><strong>Certificate ID:</strong> EL24CS91S35240053304329203</p>
+        <a href="https://nptel.ac.in/noc/E_Certificate/NPT" target="_blank">View Certificate</a>
+    </div>
+
+    <div class="card cert-card" style="margin-top:20px;">
+        <h3>☕ Java Programming</h3>
+        <p>Issued by Sololearn</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+    <h1>📬 Contact</h1>
+    <div class="card">
+        <p><strong>Email:</strong> sri.di0306@gmail.com</p><br>
+        <p><strong>Mobile:</strong> +91 93843 66866</p><br>
+        <p><strong>GitHub:</strong> github.com/sri-diya</p><br>
+        <p><strong>Portfolio:</strong> sri-diya.github.io/portfolio</p><br>
+        <p><strong>LinkedIn:</strong> linkedin.com/in/sridevi-k</p><br>
+    </div>
+</section>
+
+<!-- CONTROLS -->
+<div class="controls">
+    <button onclick="prev()">◀ Prev</button>
+    <button onclick="next()">Next ▶</button>
+</div>
+
+<script>
+const sections = document.querySelectorAll("section");
+let index = 0;
+
+function showSection(i){
+    sections.forEach(sec => sec.classList.remove("active"));
+    sections[i].classList.add("active");
+}
+
+function next(){
+    if(index < sections.length - 1){
+        index++;
+        showSection(index);
+    }
+}
+
+function prev(){
+    if(index > 0){
+        index--;
+        showSection(index);
+    }
+}
+
+function goToSection(i){
+    index = i;
+    showSection(index);
+}
+</script>
+
+</body>
+</html>
